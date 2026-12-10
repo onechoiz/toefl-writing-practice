@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEFL Writing Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:#1a1a1a;min-height:100vh}
+
+/* ── HOME ─────────────────────────────────────────────────── */
+#home{max-width:860px;margin:0 auto;padding:52px 28px 80px}
+.home-eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2DBAAE;margin-bottom:10px}
+.app-title{font-family:'DM Serif Display',serif;font-size:36px;font-weight:400;color:#0f1923;line-height:1.15;margin-bottom:6px}
+.section-header{font-size:15px;color:#8a9199;margin-bottom:40px;font-weight:400}
+.sets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
+.set-card{border:1.5px solid #e8eaed;border-radius:14px;padding:22px 16px 18px;cursor:pointer;transition:all .18s cubic-bezier(.4,0,.2,1);text-align:center;background:#fff;position:relative;overflow:hidden}
+.set-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(45,186,174,.06),transparent);opacity:0;transition:opacity .18s}
+.set-card:hover{border-color:#2DBAAE;box-shadow:0 4px 18px rgba(45,186,174,.18);transform:translateY(-2px)}
+.set-card:hover::before{opacity:1}
+.set-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#e6f8f7,#c8efed);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:18px}
+.set-label{font-size:14px;font-weight:600;color:#0f1923}
+.set-count{font-size:12px;color:#9aa0a8;margin-top:3px}
+.badge-new{display:inline-block;background:#ecfdf5;color:#059669;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:20px;margin-bottom:6px}
+
+/* ── PRACTICE ─────────────────────────────────────────────── */
+#practice{display:flex;flex-direction:column;height:100vh;background:#fff}
+.practice-band{flex-shrink:0;background:#f0fffe;border-bottom:1.5px solid #c8efed;padding:10px 24px;display:flex;align-items:center;gap:10px}
+.band-logo{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2DBAAE}
+.band-sep{color:#c8efed;font-size:12px}
+.band-sub{font-size:12px;color:#7ab8b4}
+.scroll-zone{flex:1;overflow-y:auto;min-height:0}
+.question-area{padding:36px 28px 16px;max-width:820px;margin:0 auto;width:100%}
+.speaker-row{display:flex;align-items:flex-start;gap:16px;margin-bottom:32px}
+.avatar{width:64px;height:64px;border-radius:50%;border:2.5px solid;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;flex-shrink:0;font-family:'DM Serif Display',serif;letter-spacing:0}
+.speaker-text{flex:1;font-size:15.5px;color:#404852;line-height:1.65;padding-top:16px}
+.response-wrap{flex:1;padding-top:8px}
+.sentence{font-size:15.5px;display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:8px;line-height:1}
+.fixed-token{padding:0 2px;line-height:36px;white-space:nowrap;color:#1a1a1a}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:120px;height:34px;border-bottom:2px solid #b0b8c1;margin:0 3px;font-size:14px;cursor:pointer;vertical-align:bottom;padding:0 10px;white-space:nowrap;border-radius:4px 4px 0 0;transition:background .12s,border-color .12s;color:#666;position:relative}
+.blank::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:#b0b8c1;transition:background .12s}
+.blank.filled{background:#edfaf9;border-bottom-color:#2DBAAE;color:#1a7f79;font-weight:500}
+.blank.filled::after{background:#2DBAAE}
+.blank.filled:not(.done):hover{background:#d9f4f2;cursor:pointer}
+.blank.correct{background:#d4f5e2!important;border-bottom-color:#16a34a!important;color:#14532d!important}
+.blank.correct::after{background:#16a34a!important}
+.blank.incorrect{background:#fee2e2!important;border-bottom-color:#dc2626!important;color:#7f1d1d!important}
+.blank.incorrect::after{background:#dc2626!important}
+.blank-wrap{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin:0 3px}
+.blank-wrap .blank{margin:0}
+.correct-ans{font-size:11.5px;color:#16a34a;font-weight:600;margin-top:3px;white-space:nowrap}
+
+/* ── BANK ──────────────────────────────────────────────────── */
+.bank-wrap{flex-shrink:0;padding:14px 28px 18px;max-width:820px;margin:0 auto;width:100%;border-top:1px solid #f0f2f4}
+.bank-label{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#9aa0a8;margin-bottom:10px}
+.bank{display:flex;flex-wrap:wrap;gap:9px}
+.chip{padding:7px 16px;border:1.5px solid #d4d9de;border-radius:22px;font-size:13.5px;cursor:pointer;background:#fff;transition:all .14s;user-select:none;white-space:nowrap;color:#2c3540;font-weight:500}
+.chip:hover:not(.used){border-color:#2DBAAE;color:#2DBAAE;background:#edfaf9}
+.chip.used{opacity:.28;cursor:default;pointer-events:none;text-decoration:line-through}
+
+/* ── BOTTOM BAR ────────────────────────────────────────────── */
+.bar{flex-shrink:0;background:#f0f2f4;border-top:1.5px solid #e2e5e8;display:flex;align-items:center;justify-content:space-between;padding:11px 20px;gap:10px}
+.btn-end{padding:9px 13px;border:1.5px solid #c8cdd4;border-radius:9px;background:#fff;font-size:12.5px;font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;color:#555;font-weight:500;transition:border-color .12s}
+.btn-end:hover{border-color:#888;color:#222}
+.task-cnt{font-size:13px;color:#5a6370;text-align:center;flex:1;font-weight:500}
+.btn-grp{display:flex;gap:8px;align-items:center}
+.btn-submit{padding:9px 20px;border:none;border-radius:9px;background:#2DBAAE;color:#fff;font-size:13.5px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .14s;letter-spacing:.01em}
+.btn-submit:hover{background:#24a39a}
+.btn-submit:disabled{background:#b8bfc7;cursor:default}
+.btn-next{padding:9px 17px;border:1.5px solid #d4d9de;border-radius:9px;background:#fff;color:#b0b8c1;font-size:13.5px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:default;white-space:nowrap;display:flex;align-items:center;gap:5px;transition:all .14s}
+.btn-next.on{background:#2DBAAE;color:#fff;border-color:#2DBAAE;cursor:pointer}
+.btn-next.on:hover{background:#24a39a}
+
+/* ── RESULTS ───────────────────────────────────────────────── */
+#results{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 28px;text-align:center;background:linear-gradient(150deg,#f0fffe 0%,#fff 60%)}
+.res-trophy{font-size:56px;margin-bottom:20px;line-height:1}
+.res-title{font-family:'DM Serif Display',serif;font-size:32px;color:#0f1923;margin-bottom:6px}
+.res-sub{font-size:15px;color:#8a9199;margin-bottom:32px}
+.res-card{background:#fff;border:1.5px solid #e8eaed;border-radius:20px;padding:32px 48px;margin-bottom:28px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.res-score{font-family:'DM Serif Display',serif;font-size:64px;color:#2DBAAE;line-height:1;margin-bottom:4px}
+.res-denom{font-size:14px;color:#9aa0a8;font-weight:500;margin-bottom:16px}
+.res-pct{font-size:28px;font-weight:700;color:#0f1923}
+.btn-home{padding:13px 36px;background:#2DBAAE;color:#fff;border:none;border-radius:11px;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:700;cursor:pointer;transition:background .14s;letter-spacing:.01em}
+.btn-home:hover{background:#24a39a}
+
+/* ── SCROLLBAR ─────────────────────────────────────────────── */
+.scroll-zone::-webkit-scrollbar{width:6px}
+.scroll-zone::-webkit-scrollbar-track{background:transparent}
+.scroll-zone::-webkit-scrollbar-thumb{background:#dde0e4;border-radius:6px}
+
+.practice-reset { padding: 1rem; text-align: center; }
+.practice-reset button { background: white; color: #853535; border: 1px solid #ae7777; border-radius: 6px; padding: .65rem 1rem; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// ════════════════════════════════════════════════════════════════
+//  CONFIGURATION
+//  ─────────────────────────────────────────────────────────────
+//  Set NEW_FROM_INDEX to the first question index that is "new".
+//  Any set whose starting index is ≥ this value gets a "New" badge
+//  on the home screen. Update this number each time you add
+//  questions (set it to the old total length).
+//  Example: you have 50 questions and add 10 more → set to 50.
+// ════════════════════════════════════════════════════════════════
+const NEW_FROM_INDEX = 50;
+
+// ════════════════════════════════════════════════════════════════
+//  AVATARS  —  8 colour variants, assigned per-question below
+// ════════════════════════════════════════════════════════════════
+const AV = [
+  { bg:'#4DADA8', bd:'#3a8e89', lt:'W' },
+  { bg:'#E8748C', bd:'#c95a72', lt:'A' },
+  { bg:'#6B8FA8', bd:'#527a94', lt:'M' },
+  { bg:'#D4A853', bd:'#b88e3d', lt:'J' },
+  { bg:'#7CB07C', bd:'#629862', lt:'L' },
+  { bg:'#9B7DB4', bd:'#7e619a', lt:'K' },
+  { bg:'#E88C5A', bd:'#cc7040', lt:'N' },
+  { bg:'#B47C7C', bd:'#9a6060', lt:'R' },
+];
+
+// ════════════════════════════════════════════════════════════════
+//  QUESTION DATA
+//  ─────────────────────────────────────────────────────────────
+//  HOW TO ADD QUESTIONS:
+//
+//  1. Append a new object inside QS (before the closing ];).
+//  2. Each object has:
+//       a   : number  — avatar index for Person A  (0–7)
+//       b   : number  — avatar index for Person B  (0–7)
+//       p   : string  — Person A's spoken line
+//       pts : array   — Person B's response, token by token:
+//                         T('text')    a fixed word shown as-is
+//                         B('answer')  a blank the student fills
+//       bk  : array   — the word chips shown in the bank;
+//                       must contain one entry for EVERY B() above
+//  3. Update NEW_FROM_INDEX (top of file) = old QS.length.
+// ════════════════════════════════════════════════════════════════
+const T = v => ({ t:'T', v });
+const B = a => ({ t:'B', a });
+
+const QS = [
+
+/* ═══ SET 1 ═════════════════════════════════════════════════ */
+{ a:0, b:1, p:"I'm planning to host a dinner party on Saturday.",
+  pts:[ B('are'), T('you'), B('planning'), B('to'), B('invite'), B('your brother-in-law'), B('to'), B('the gathering'), T('?') ],
+  bk: ['to','planning','your brother-in-law','are','the gathering','invite','to'] },
+
+{ a:0, b:2, p:"Are you interested in joining the new project?",
+  pts:[ T('I'), B("don't"), B('have'), B('any'), B('spare time'), B('to'), B('help out'), T('.') ],
+  bk: ["don't",'have','any','spare time','to','help out'] },
+
+{ a:3, b:4, p:"Did you hear about the latest update for our software?",
+  pts:[ B('it'), T("doesn't"), B('seem'), B('to have'), B('any'), B('new'), B('programming features'), T('.') ],
+  bk: ['it','seem','to have','any','new','programming features'] },
+
+{ a:5, b:6, p:"Why did you choose this laptop?",
+  pts:[ T('The model'), B('that'), B('I'), B('bought'), B('has'), B('the'), B('best'), B('reviews'), T('.') ],
+  bk: ['that','reviews','I','has','best','bought','the'] },
+
+{ a:3, b:7, p:"The company retreat last month was very beneficial.",
+  pts:[ B('do'), T('you'), B('know'), B('if'), B('these retreats'), B('will take place'), B('on'), B('a monthly basis'), T('?') ],
+  bk: ['these retreats','do','if','on','will take place','a monthly basis','know'] },
+
+/* ═══ SET 2 ═════════════════════════════════════════════════ */
+{ a:3, b:1, p:"I'm planning to renovate my house next year.",
+  pts:[ B('are'), T('you'), B('going'), B('to make'), B('improvements'), B('to'), B('your'), B('master bedroom'), T('?') ],
+  bk: ['master bedroom','going','are','to make','improvements','your','to'] },
+
+{ a:2, b:6, p:"Did you enjoy the dinner party last night?",
+  pts:[ B('the'), B('spicy'), T('food'), B('was'), B('not'), B('to my liking'), T('.') ],
+  bk: ['not','the','spicy','to my liking','was'] },
+
+{ a:5, b:2, p:"Are you going to the concert tonight?",
+  pts:[ T('I'), B("don't"), B('have'), B('a'), B('ticket'), B('to'), B('the sold-out concert'), T('.') ],
+  bk: ['have','ticket',"don't",'the sold-out concert','to','a'] },
+
+{ a:7, b:3, p:"Did you watch the game last night?",
+  pts:[ B('I'), B("didn't"), B('arrive'), B('home'), B('from'), B('work'), T('until midnight.') ],
+  bk: ['I',"didn't",'home','work','arrive','from'] },
+
+{ a:3, b:0, p:"I'm planning to attend a concert next month.",
+  pts:[ B('are'), T('you'), B('going'), B('to see'), B('the rock band'), B('that'), B('you'), B('love'), T('?') ],
+  bk: ['that','are','to see','the rock band','love','going','you'] },
+
+/* ═══ SET 3 ═════════════════════════════════════════════════ */
+{ a:2, b:7, p:"What did the judge say about the case?",
+  pts:[ B('she'), B('wanted'), B('to know'), B('what'), B('evidence'), B('we'), B('have'), T('.') ],
+  bk: ['wanted','evidence','what','to know','she','we','have'] },
+
+{ a:7, b:3, p:"I'm planning to host a game night this Friday.",
+  pts:[ B('which'), T('games'), B('do'), B('you'), B('think'), B('your guests'), B('will enjoy'), B('playing'), T('?') ],
+  bk: ['you','which','do','will enjoy','playing','think','your guests'] },
+
+{ a:5, b:0, p:"Can you attend the meeting tomorrow afternoon?",
+  pts:[ B("I'm"), B('not'), B('available'), T('to meet'), B('during'), B('that'), B('time'), T('.') ],
+  bk: ['that','during','available','not','time',"I'm"] },
+
+{ a:3, b:4, p:"Do you want to try the new restaurant downtown?",
+  pts:[ T('I'), B('have not'), B('read'), B('any'), B('positive reviews'), B('about'), B('the diner'), T('.') ],
+  bk: ['the diner','have not','positive reviews','any','about','read'] },
+
+{ a:0, b:6, p:"I'm excited to visit my family during the holidays.",
+  pts:[ B('have'), T('you'), B('heard'), B('that'), B('the train station'), B('will be'), B('closed'), B('for renovations'), T('?') ],
+  bk: ['heard','that','have','will be','closed','for renovations','the train station'] },
+
+/* ═══ SET 4 ═════════════════════════════════════════════════ */
+{ a:5, b:7, p:"I need to finalize my travel plans for the holidays.",
+  pts:[ B('are'), T('your children'), B('going'), B('to accompany'), B('you'), T('?') ],
+  bk: ['to accompany','you','going','are'] },
+
+{ a:5, b:2, p:"Did you finish the project proposal?",
+  pts:[ B('I'), B("haven't"), B('completed'), B('it'), B('yet'), T('.') ],
+  bk: ['yet','completed',"haven't",'it','I'] },
+
+{ a:3, b:5, p:"I'm going to start a vegetable garden this spring.",
+  pts:[ B('did'), B('you'), T('know'), B('that'), B('home-grown carrots'), B('are'), B('very'), B('healthy'), T('?') ],
+  bk: ['very','are','home-grown carrots','that','you','did','healthy'] },
+
+{ a:0, b:2, p:"The new café on Main Street just opened last week.",
+  pts:[ B('have'), T('you'), B('had'), B('a chance'), B('to try'), B('their'), B('signature coffee'), T('?') ],
+  bk: ['have','had','a chance','to try','their','signature coffee'] },
+
+{ a:7, b:4, p:"I heard the city is building a new sports complex.",
+  pts:[ B('it'), B('should'), B('be'), B('open'), B('to'), B('the public'), B('by next summer'), T('.') ],
+  bk: ['it','should','be','open','to','the public','by next summer'] },
+
+/* ═══ SET 5 ═════════════════════════════════════════════════ */
+{ a:0, b:3, p:"My sister just got promoted at her company.",
+  pts:[ B('she'), B('must'), B('be'), B('really'), B('proud'), B('of'), B('her achievement'), T('.') ],
+  bk: ['she','must','be','really','proud','of','her achievement'] },
+
+{ a:2, b:0, p:"I'm thinking about taking an online cooking class.",
+  pts:[ B('do'), T('you'), B('already'), B('know'), B('how'), B('to prepare'), B('Italian food'), T('?') ],
+  bk: ['do','already','know','how','to prepare','Italian food'] },
+
+{ a:5, b:1, p:"We need to find a venue for the team conference.",
+  pts:[ B('the'), B('downtown hotel'), B('has'), B('a'), B('spacious'), B('meeting room'), B('available'), T('.') ],
+  bk: ['the','downtown hotel','has','a','spacious','meeting room','available'] },
+
+{ a:3, b:6, p:"Did you hear about the road closures starting Monday?",
+  pts:[ B('they'), B('will'), B('cause'), B('major'), B('delays'), B('during'), B('rush hour'), T('.') ],
+  bk: ['they','will','cause','major','delays','during','rush hour'] },
+
+{ a:7, b:5, p:"My parents are celebrating their anniversary next weekend.",
+  pts:[ B('have'), T('you'), B('thought'), B('about'), B('getting'), B('them'), B('a special gift'), T('?') ],
+  bk: ['have','thought','about','getting','them','a special gift'] },
+
+/* ═══ SET 6 ═════════════════════════════════════════════════ */
+{ a:1, b:3, p:"I'm thinking of buying a new car before the winter.",
+  pts:[ B('you'), B('should'), B('test drive'), B('several'), B('different'), B('models'), B('first'), T('.') ],
+  bk: ['you','should','test drive','several','different','models','first'] },
+
+{ a:7, b:0, p:"The library is hosting a book fair this weekend.",
+  pts:[ B('are'), T('you'), B('planning'), B('to bring'), B('your'), B('children'), B('along'), T('?') ],
+  bk: ['are','planning','to bring','your','children','along'] },
+
+{ a:4, b:2, p:"I've been feeling exhausted from all the overtime.",
+  pts:[ B('you'), B('should'), B('ask'), B('your manager'), B('for'), B('some'), B('time off'), T('.') ],
+  bk: ['you','should','ask','your manager','for','some','time off'] },
+
+{ a:5, b:1, p:"Our neighbor is moving to a different city next month.",
+  pts:[ B('we'), B('should'), B('organize'), B('a farewell'), B('party'), B('for'), B('the whole street'), T('.') ],
+  bk: ['we','should','organize','a farewell','party','for','the whole street'] },
+
+{ a:3, b:0, p:"I found affordable flights to Paris for next spring.",
+  pts:[ B('have'), T('you'), B('already'), B('decided'), B('where'), B('to stay'), B('in Paris'), T('?') ],
+  bk: ['have','already','decided','where','to stay','in Paris'] },
+
+/* ═══ SET 7 ═════════════════════════════════════════════════ */
+{ a:0, b:6, p:"The gym near my office just added a brand new pool.",
+  pts:[ B('that'), B('is'), B('a great'), B('way'), B('to improve'), B('your'), B('fitness'), T('.') ],
+  bk: ['that','is','a great','way','to improve','your','fitness'] },
+
+{ a:4, b:2, p:"I'm thinking of adopting a dog from the local shelter.",
+  pts:[ B('do'), T('you'), B('have'), B('enough'), B('space'), B('at home'), B('for a dog'), T('?') ],
+  bk: ['do','have','enough','space','at home','for a dog'] },
+
+{ a:7, b:3, p:"The temperatures have dropped a lot this entire week.",
+  pts:[ B('make'), B('sure'), B('you'), B('wear'), B('a warm'), B('coat'), B('every day'), T('.') ],
+  bk: ['make','sure','you','wear','a warm','coat','every day'] },
+
+{ a:1, b:5, p:"I just signed up for a local charity run this autumn.",
+  pts:[ B('you'), B('will'), B('need'), B('to start'), B('training'), B('right'), B('away'), T('.') ],
+  bk: ['you','will','need','to start','training','right','away'] },
+
+{ a:6, b:0, p:"My son just got accepted into a prestigious university.",
+  pts:[ B('he'), B('must have'), B('worked'), B('incredibly'), B('hard'), B('to get'), B('in'), T('.') ],
+  bk: ['he','must have','worked','incredibly','hard','to get','in'] },
+
+/* ═══ SET 8 ═════════════════════════════════════════════════ */
+{ a:3, b:7, p:"The annual art fair opens at the gallery this Friday.",
+  pts:[ B('are'), T('you'), B('going'), B('to attend'), B('the'), B('opening'), B('ceremony'), T('?') ],
+  bk: ['are','going','to attend','the','opening','ceremony'] },
+
+{ a:2, b:4, p:"The theater is putting on a brand new musical this month.",
+  pts:[ B('the'), B('tickets'), B('sold out'), B('within'), B('just'), B('a few'), B('hours'), T('.') ],
+  bk: ['the','tickets','sold out','within','just','a few','hours'] },
+
+{ a:5, b:1, p:"My cousin is getting married in the countryside next spring.",
+  pts:[ B('have'), T('you'), B('decided'), B('what'), B('you will'), B('wear'), B('to the wedding'), T('?') ],
+  bk: ['have','decided','what','you will','wear','to the wedding'] },
+
+{ a:0, b:3, p:"I'm worried about the big presentation at work next week.",
+  pts:[ B('you'), B('should'), B('prepare'), B('your'), B('slides'), B('a few days'), B('in advance'), T('.') ],
+  bk: ['you','should','prepare','your','slides','a few days','in advance'] },
+
+{ a:6, b:7, p:"The school is organizing a trip to the science museum.",
+  pts:[ B('the'), B('students'), B('will need'), B('permission'), B('slips'), B('from'), B('their parents'), T('.') ],
+  bk: ['the','students','will need','permission','slips','from','their parents'] },
+
+/* ═══ SET 9 ═════════════════════════════════════════════════ */
+{ a:2, b:4, p:"My company is switching to a four-day working week.",
+  pts:[ B('that'), B('should'), B('give'), B('everyone'), B('more time'), B('for'), B('personal activities'), T('.') ],
+  bk: ['that','should','give','everyone','more time','for','personal activities'] },
+
+{ a:1, b:5, p:"I need to find a reliable babysitter for this Saturday.",
+  pts:[ B('have'), T('you'), B('asked'), B('anyone'), B('in'), B('the neighborhood'), B('for a recommendation'), T('?') ],
+  bk: ['have','asked','anyone','in','the neighborhood','for a recommendation'] },
+
+{ a:3, b:0, p:"The city council voted to reduce public transit fares.",
+  pts:[ B('that'), B('is'), B('great'), B('news'), B('for'), B('daily'), B('commuters'), T('.') ],
+  bk: ['that','is','great','news','for','daily','commuters'] },
+
+{ a:7, b:6, p:"I want to completely renovate my bathroom before summer.",
+  pts:[ B('have'), T('you'), B('hired'), B('a contractor'), B('for'), B('the'), B('renovation'), T('?') ],
+  bk: ['have','hired','a contractor','for','the','renovation'] },
+
+{ a:0, b:2, p:"My team is launching a brand new mobile app next month.",
+  pts:[ B('the'), B('development team'), B('has been'), B('working'), B('on this'), B('for'), B('six months'), T('.') ],
+  bk: ['the','development team','has been','working','on this','for','six months'] },
+
+/* ═══ SET 10 ════════════════════════════════════════════════ */
+{ a:4, b:7, p:"I've been studying French on my own for several months.",
+  pts:[ B('are'), T('you'), B('able'), B('to'), B('hold'), B('a basic'), B('conversation yet'), T('?') ],
+  bk: ['are','able','to','hold','a basic','conversation yet'] },
+
+{ a:6, b:3, p:"The neighborhood is organizing a charity fundraiser soon.",
+  pts:[ B('everyone'), B('on the street'), B('has been'), B('encouraged'), B('to'), B('take part'), B('and donate'), T('.') ],
+  bk: ['everyone','on the street','has been','encouraged','to','take part','and donate'] },
+
+{ a:1, b:5, p:"I'm seriously considering taking a career break next year.",
+  pts:[ B('that'), B('would be'), B('a great'), B('chance'), B('to'), B('travel'), B('and recharge'), T('.') ],
+  bk: ['that','would be','a great','chance','to','travel','and recharge'] },
+
+{ a:2, b:0, p:"My company just announced a merger with a large competitor.",
+  pts:[ B('that'), B('news'), B('will'), B('affect'), B('many'), B('employees'), B('on both sides'), T('.') ],
+  bk: ['that','news','will','affect','many','employees','on both sides'] },
+
+{ a:7, b:4, p:"I finished reading an absolutely incredible novel last night.",
+  pts:[ B('would'), T('you'), B('like'), B('me'), B('to'), B('lend'), B('it to you'), T('?') ],
+  bk: ['would','like','me','to','lend','it to you'] },
+
+]; // ← end of QS — add new questions above this line
+
+// ════════════════════════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════════════════════════
+let scr = 'home';
+let setI = 0, qI = 0;
+let sBk = [], filled = [], subm = false;
+let sessCor = 0, sessTotal = 0;
+
+const blanks  = q => q.pts.filter(p => p.t === 'B');
+const setOf   = i => QS.slice(i * 5, i * 5 + 5);
+const curQ    = ()=> setOf(setI)[qI];
+const setCnt  = ()=> Math.ceil(QS.length / 5);
+const cap     = s => s.charAt(0).toUpperCase() + s.slice(1);
+const usedSet = ()=> new Set(filled.filter(v => v >= 0));
+
+function initQ() {
+  const q = curQ();
+  filled = new Array(blanks(q).length).fill(-1);
+  const idx = q.bk.map((_,i) => i);
+  for (let i = idx.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  sBk = idx.map(i => q.bk[i]);
+  subm = false;
+}
+
+// ════════════════════════════════════════════════════════════════
+//  RENDER
+// ════════════════════════════════════════════════════════════════
+function render() {
+  document.getElementById('root').innerHTML =
+    scr === 'home'     ? renderHome()     :
+    scr === 'practice' ? renderPractice() : renderResults();
+  bind();
+}
+
+function renderHome() {
+  const icons = ['📚','✏️','🔬','💡','🌍','🎯','📖','⭐','🧠','🏆'];
+  let cards = '';
+  for (let i = 0; i < setCnt(); i++) {
+    const isNew = (i * 5) >= NEW_FROM_INDEX;
+    const badge = isNew ? `<div class="badge-new">New</div>` : '';
+    cards += `<div class="set-card" data-s="${i}">
+      ${badge}
+      <div class="set-icon">${icons[i % icons.length]}</div>
+      <div class="set-label">Set ${i + 1}</div>
+      <div class="set-count">5 questions</div>
+    </div>`;
+  }
+  return `<div id="home">
+    <div class="home-eyebrow">TOEFL iBT</div>
+    <h1 class="app-title">TOEFL writing practice</h1>
+    <p class="section-header">Part one: build a sentence</p>
+    <div class="sets-grid">${cards}</div>
+  </div>`;
+}
+
+function renderPractice() {
+  const q = curQ(), bl = blanks(q), used = usedSet();
+  const av = AV[q.a % AV.length], bv = AV[q.b % AV.length];
+
+  // Build sentence HTML
+  let sent = '', bi = 0;
+  q.pts.forEach((pt, pi) => {
+    if (pt.t === 'T') {
+      const txt = pi === 0 ? cap(pt.v) : pt.v;
+      sent += `<span class="fixed-token">${txt}</span>`;
+    } else {
+      const slot = filled[bi];
+      let disp = '', cls = 'blank';
+      let correctLabel = '';
+      if (slot >= 0) {
+        disp = sBk[slot];
+        if (pi === 0) disp = cap(disp);
+        cls += ' filled';
+        if (subm) {
+          const isOk = sBk[slot].toLowerCase() === bl[bi].a.toLowerCase();
+          cls += isOk ? ' correct' : ' incorrect';
+          if (!isOk) { const ans = pi===0?cap(bl[bi].a):bl[bi].a; correctLabel=`<div class="correct-ans">✓ ${ans}</div>`; }
+        }
+      } else if (subm) {
+        cls += ' filled incorrect done';
+        const ans = pi===0?cap(bl[bi].a):bl[bi].a; correctLabel=`<div class="correct-ans">✓ ${ans}</div>`;
+      }
+      if (subm) cls += ' done';
+      if (correctLabel) {
+        sent += `<span class="blank-wrap"><span class="${cls}" data-bi="${bi}">${disp}</span>${correctLabel}</span>`;
+      } else {
+        sent += `<span class="${cls}" data-bi="${bi}">${disp}</span>`;
+      }
+      bi++;
+    }
+  });
+
+  // Build bank HTML
+  let bank = '';
+  sBk.forEach((w, i) => {
+    bank += `<span class="chip${used.has(i) ? ' used' : ''}" data-ci="${i}">${w}</span>`;
+  });
+
+  const total = setOf(setI).length;
+
+  return `<div id="practice">
+    <div class="practice-band">
+      <span class="band-logo">TOEFL Writing</span>
+      <span class="band-sep">·</span>
+      <span class="band-sub">Part one: build a sentence</span>
+    </div>
+    <div class="scroll-zone">
+      <div class="question-area">
+        <div class="speaker-row">
+          <div class="avatar" style="background:${av.bg};border-color:${av.bd}">${av.lt}</div>
+          <div class="speaker-text">${q.p}</div>
+        </div>
+        <div class="speaker-row">
+          <div class="avatar" style="background:${bv.bg};border-color:${bv.bd}">${bv.lt}</div>
+          <div class="response-wrap">
+            <div class="sentence">${sent}</div>
+          </div>
+        </div>
+      </div>
+      <div class="bank-wrap">
+        <div class="bank-label">Word bank</div>
+        <div class="bank">${bank}</div>
+      </div>
+    </div>
+    <div class="bar">
+      <button class="btn-end" id="bEnd">End Practice and See Results</button>
+      <div class="task-cnt">Task ${qI + 1} of ${total}</div>
+      <div class="btn-grp">
+        <button class="btn-submit" id="bSub"${subm ? ' disabled' : ''}>Submit Answer</button>
+        <button class="btn-next${subm ? ' on' : ''}" id="bNxt">Next Question ›</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderResults() {
+  const pct = sessTotal > 0 ? Math.round(sessCor / sessTotal * 100) : 0;
+  const trophy = pct >= 80 ? '🏆' : pct >= 50 ? '⭐' : '📝';
+  const msg    = pct >= 80 ? 'Excellent work!' : pct >= 50 ? 'Good effort!' : 'Keep practising!';
+  return `<div id="results">
+    <div class="res-trophy">${trophy}</div>
+    <div class="res-title">${msg}</div>
+    <div class="res-sub">Here's how you did in this set</div>
+    <div class="res-card">
+      <div class="res-score">${sessCor}</div>
+      <div class="res-denom">out of ${sessTotal} correct answers</div>
+      <div class="res-pct">${pct}%</div>
+    </div>
+    <button class="btn-home" id="bHome">← Back to Home</button>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════════════════
+//  EVENT BINDING
+// ════════════════════════════════════════════════════════════════
+function bind() {
+  // Home: set cards
+  document.querySelectorAll('.set-card').forEach(el =>
+    el.addEventListener('click', () => {
+      setI = +el.dataset.s; qI = 0;
+      sessCor = sessTotal = 0;
+      initQ(); scr = 'practice'; render();
+    })
+  );
+
+  // Word chips → fill next empty blank
+  document.querySelectorAll('.chip:not(.used)').forEach(el =>
+    el.addEventListener('click', () => {
+      if (subm) return;
+      const nb = filled.indexOf(-1);
+      if (nb < 0) return;
+      filled[nb] = +el.dataset.ci;
+      render();
+    })
+  );
+
+  // Filled blank (not submitted) → return chip to bank
+  document.querySelectorAll('.blank.filled:not(.done)').forEach(el =>
+    el.addEventListener('click', () => {
+      if (subm) return;
+      filled[+el.dataset.bi] = -1;
+      render();
+    })
+  );
+
+  // Submit Answer
+  const bSub = document.getElementById('bSub');
+  if (bSub) bSub.addEventListener('click', () => {
+    if (subm) return;
+    subm = true;
+    const q = curQ(), bl = blanks(q);
+    let c = 0;
+    bl.forEach((blank, i) => {
+      const val = filled[i] >= 0 ? sBk[filled[i]].toLowerCase() : '';
+      if (val === blank.a.toLowerCase()) c++;
+    });
+    sessCor += c;
+    sessTotal += bl.length;
+    render();
+  });
+
+  // Next Question
+  const bNxt = document.getElementById('bNxt');
+  if (bNxt) bNxt.addEventListener('click', () => {
+    if (!subm) return;
+    if (qI < setOf(setI).length - 1) { qI++; initQ(); render(); }
+    else { scr = 'results'; render(); }
+  });
+
+  // End Practice → Results
+  const bEnd = document.getElementById('bEnd');
+  if (bEnd) bEnd.addEventListener('click', () => { scr = 'results'; render(); });
+
+  // Back to Home
+  const bHome = document.getElementById('bHome');
+  if (bHome) bHome.addEventListener('click', () => { scr = 'home'; render(); });
+}
+
+render();
+</script>
+<footer class="practice-reset">
+  <button type="button" id="erase-data">Erase all data</button>
+</footer>
+<script>
+  document.getElementById('erase-data').addEventListener('click', () => {
+    if (window.confirm('Erase all answers and scores for this writing session and return to the set list?')) {
+      window.location.reload();
+    }
+  });
+</script>
+</body>
+</html>
